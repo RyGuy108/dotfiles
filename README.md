@@ -55,7 +55,7 @@ cd ~/Documents/dotfiles
 nix --extra-experimental-features 'nix-command flakes' flake check
 nix --extra-experimental-features 'nix-command flakes' build .#darwinConfigurations.macbook.system
 # Review the generated system and current dotfile backup first.
-sudo env NIX_CONFIG='experimental-features = nix-command flakes' ./result/sw/bin/darwin-rebuild switch --flake .#macbook
+sudo ./scripts/activate-mac.sh
 ```
 
 The macOS module leaves the existing Nix daemon and Homebrew installations

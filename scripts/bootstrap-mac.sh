@@ -66,7 +66,7 @@ fi
 cd "$root"
 nix --extra-experimental-features 'nix-command flakes' flake check --no-write-lock-file
 nix --extra-experimental-features 'nix-command flakes' build .#darwinConfigurations.macbook.system --no-write-lock-file
-sudo env NIX_CONFIG='experimental-features = nix-command flakes' ./result/sw/bin/darwin-rebuild switch --flake .#macbook
+sudo "$root/scripts/activate-mac.sh"
 if ! have_agent claude; then
   brew install --cask claude-code
 fi

@@ -48,8 +48,8 @@ before this setup has a concrete need for one.
 
 ## Remaining checks and choices
 
-1. Activate the newly built Home Manager link generation with the one-line
-   `sudo` command in README.md. Administrator authentication is required.
+1. Activate the newly built Home Manager link generation with
+   `sudo ./scripts/activate-mac.sh`. Administrator authentication is required.
 2. Verify that the six links still resolve to this folder and that existing
    preferences and Homebrew applications work as before.
 3. Exercise WezTerm and Neovim interactively after setup changes. Static checks
