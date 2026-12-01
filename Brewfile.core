@@ -1,0 +1,9 @@
+# The parts of this environment supplied by Homebrew on a fresh Apple Silicon Mac.
+# CLI tools are supplied by the pinned Nix flake.
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "node"
+cask "wezterm"
+cask "font-jetbrains-mono-nerd-font"
+cask "claude-code"
+npm "@openai/codex@0.171.0"

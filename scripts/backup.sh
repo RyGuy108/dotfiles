@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 if [[ $# -gt 1 ]]; then
   printf 'Usage: %s [DESTINATION]\n' "$0" >&2
   exit 2
@@ -28,6 +28,10 @@ existing=()
 for path in "${paths[@]}"; do
   if [[ -e "$HOME/$path" || -L "$HOME/$path" ]]; then existing+=("$path"); fi
 done
-tar -cpf "$destination/active-configs.tar" -C "$HOME" "${existing[@]}"
+if [[ ${#existing[@]} -gt 0 ]]; then
+  tar -cpf "$destination/active-configs.tar" -C "$HOME" "${existing[@]}"
+else
+  tar -cpf "$destination/active-configs.tar" -T /dev/null
+fi
 (cd "$destination" && shasum -a 256 dotfiles.tar active-configs.tar > SHA256SUMS)
 printf '%s\n' "$destination"

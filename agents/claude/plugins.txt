@@ -1,0 +1,13 @@
+# Enabled external Claude plugins on the source Mac. Built-in plugins are omitted.
+academic-research-skills@academic-research-skills
+andrej-karpathy-skills@karpathy-skills
+caveman@anthropic-plugin-directory
+clangd-lsp@claude-plugins-official
+claude-bughunter@elementalsouls
+claude-code-setup@anthropic-plugin-directory
+ecc@ecc
+figma@claude-plugins-official
+mattpocock-skills@claude-plugins-official
+superpowers@anthropic-plugin-directory
+taste-skill@taste-skill
+ui-ux-pro-max@ui-ux-pro-max-skill

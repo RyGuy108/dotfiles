@@ -26,6 +26,9 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            # Keep any pre-existing files rather than replacing them silently
+            # when Home Manager first takes ownership of these paths.
+            home-manager.backupFileExtension = "before-home-manager";
             home-manager.extraSpecialArgs = {
               inherit self username;
               homeDirectory = "/Users/${username}";

@@ -99,6 +99,6 @@ wezterm.on("gui-startup", function(cmd)
 	mux_window:gui_window():set_inner_size(4 * math.floor(screen.width / 5), math.floor(3 * screen.height / 4))
 end)
 
-config.window_background_opacity = 0.50
-config.macos_window_background_blur = 20
+config.window_background_opacity = 0.85
+config.macos_window_background_blur = 40
 return config

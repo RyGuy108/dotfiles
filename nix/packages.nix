@@ -11,6 +11,7 @@ with pkgs; [
   zoxide
   eza
   bat
+  fastfetch
   jq
   shellcheck
   stylua

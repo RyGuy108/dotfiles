@@ -19,6 +19,14 @@
 - Merged the shared instructions and statusline into the existing live agent
   files after a second backup. Verified that all prior Claude settings keys
   and values remained unchanged.
+- Built a new Nix generation that declares the six live dotfile links through
+  Home Manager and adds `fastfetch`. It has not been activated yet; generation
+  1 remains current until an administrator runs the switch.
+- Added a core new-Mac app manifest, an agent plugin manifest and restore
+  check, a one-command bootstrap after package-manager installation, a
+  worktree helper, and an on-demand Lavish skill.
+- Tested bootstrap links and agent merge twice in an isolated home directory.
+  A real second Mac has not yet been available for activation testing.
 
 ## Existing integrations and tool choices
 
@@ -30,20 +38,23 @@ this repository would make updates and ownership ambiguous. The new
 `evidence-verification` skill covers the local evidence reporting convention;
 the existing installed skills remain available.
 
-AXI, Lavish, No Mistakes, Treehouse, GNHF, Herdr, and First Mate are not
-installed here. They have not been validated against this machine's current
-tools or settings. Browser testing can use the existing browser-use plugin.
-Git worktrees are already available through Git; no orchestration framework
-needs to be installed to use them. Any future tool addition should begin with
-its actual source, permissions, maintenance status, and a concrete workflow
-that existing tools cannot cover.
+The pinned Lavish AXI skill is linked to Claude and Codex, and its CLI help was
+tested. Browser testing can use existing browser control without enabling the
+currently disabled Claude browser-use plugin. A native Git worktree helper was
+tested in an isolated repository. No Mistakes, Treehouse, GNHF, Herdr, and
+First Mate were reviewed as possible additions but are not installed: they
+add a separate push/review pipeline, worktree manager, or orchestration layer
+before this setup has a concrete need for one.
 
 ## Remaining checks and choices
 
-1. Confirm the current generation and package precedence in a new shell.
-   The current system already points to the built generation; do not switch
-   again merely to resolve a command-line quoting mistake.
-2. Exercise WezTerm and Neovim interactively after setup changes. Static checks
+1. Activate the newly built Home Manager link generation with the one-line
+   `sudo` command in README.md. Administrator authentication is required.
+2. Verify that the six links still resolve to this folder and that existing
+   preferences and Homebrew applications work as before.
+3. Exercise WezTerm and Neovim interactively after setup changes. Static checks
    cannot prove GUI rendering, keybindings, or live editor behavior.
-3. On a Linux host, build and activate the Linux Home Manager profile after
+4. Transfer the Git bundle and run the bootstrap on a real second Mac when one
+   is available. The isolated-home test cannot cover system installer prompts.
+5. On a Linux host, build and activate the Linux Home Manager profile after
    setting the correct username and home directory in `flake.nix`.

@@ -7,7 +7,7 @@ fi
 backup=$1
 [[ -f "$backup/SHA256SUMS" ]] || { printf 'Missing backup manifest\n' >&2; exit 1; }
 (cd "$backup" && shasum -a 256 -c SHA256SUMS)
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 "$root/scripts/backup.sh"
 tar -xpf "$backup/dotfiles.tar" -C "$HOME/Documents"
 tar -xpf "$backup/active-configs.tar" -C "$HOME"

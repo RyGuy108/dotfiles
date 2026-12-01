@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 if [[ ${1:-} != --apply || $# -ne 1 ]]; then
   printf 'Usage: %s --apply\nBacks up current configuration, updates the Nix lock, then verifies.\n' "$0"
   exit 0

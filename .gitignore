@@ -12,3 +12,4 @@ result-*
 secrets/
 backups/
 NOTES.md
+__pycache__/
