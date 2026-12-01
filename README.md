@@ -12,8 +12,8 @@ verification skill.
 - `~/.zshrc`, `~/.vimrc`, `~/.tmux.conf`, `~/.wezterm.lua`,
   `~/.config/starship.toml`, and `~/.config/nvim` point here.
 - Claude Code, Codex, GitHub CLI, WezTerm, Neovim, tmux, and Starship are installed.
-- Nix 2.36 is installed. Generation 1 is active. The next built generation
-  adds Home Manager ownership of the six existing dotfile links.
+- Nix 2.36 is installed. Generation 2 is active and Home Manager owns the six
+  existing dotfile links while they still resolve to this folder.
 - [Brewfile](Brewfile) is a full inventory, while
   [Brewfile.core](Brewfile.core) records the Homebrew pieces needed by a new
   Mac. The bootstrap installs only missing core dependencies.
@@ -42,9 +42,9 @@ by `scripts/restore-claude-plugins.py --check`.
 
 The flake pins exact Git commits for nixpkgs, nix-darwin, and Home Manager.
 Home Manager now declares the six active dotfile links. It uses links back to
-this folder, so editing these files remains immediately visible. When taking
-ownership of an existing path, Home Manager keeps the previous file with the
-`.before-home-manager` suffix. Backups are also made before activation.
+this folder, so editing these files remains immediately visible. Conflicting
+existing paths are kept with the `.before-home-manager` suffix. Private
+backup archives are also made before activation.
 
 On another Apple Silicon Mac, follow [the recreation guide](docs/RECREATE_MAC.md).
 Nix command and flakes features are enabled per command here to preserve

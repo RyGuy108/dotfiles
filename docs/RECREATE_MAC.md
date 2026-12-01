@@ -42,7 +42,7 @@ WezTerm, the font, Node, Claude Code, and Codex CLI; builds the pinned Nix
 system; asks for an administrator password during nix-darwin activation;
 merges shared agent instructions without replacing private settings; restores
 the enabled Claude plugin set; and runs verification. Home Manager manages the
-six dotfile links and backs up any pre-existing targets. The complete Brewfile
+six dotfile links and backs up conflicting pre-existing targets. The complete Brewfile
 is an inventory, not an automatic upgrade plan.
 
 Sign in to Claude Code, Codex, and GitHub CLI separately. Authentication and
@@ -65,4 +65,4 @@ needs to be tested when that machine is available.
 Use `darwin-rebuild --list-generations` and `sudo darwin-rebuild --rollback`
 for system generations. Use `scripts/rollback.sh BACKUP_DIRECTORY --restore`
 for files. Both backup archives and Home Manager's `.before-home-manager`
-copies preserve the prior dotfiles.
+copies, when created, preserve the prior dotfiles.

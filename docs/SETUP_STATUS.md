@@ -19,9 +19,8 @@
 - Merged the shared instructions and statusline into the existing live agent
   files after a second backup. Verified that all prior Claude settings keys
   and values remained unchanged.
-- Built a new Nix generation that declares the six live dotfile links through
-  Home Manager and adds `fastfetch`. It has not been activated yet; generation
-  1 remains current until an administrator runs the switch.
+- Activated generation 2, which declares the six live dotfile links through
+  Home Manager and adds `fastfetch`. All six still resolve to this folder.
 - Added a core new-Mac app manifest, an agent plugin manifest and restore
   check, a one-command bootstrap after package-manager installation, a
   worktree helper, and an on-demand Lavish skill.
@@ -48,13 +47,9 @@ before this setup has a concrete need for one.
 
 ## Remaining checks and choices
 
-1. Activate the newly built Home Manager link generation with
-   `sudo ./scripts/activate-mac.sh`. Administrator authentication is required.
-2. Verify that the six links still resolve to this folder and that existing
-   preferences and Homebrew applications work as before.
-3. Exercise WezTerm and Neovim interactively after setup changes. Static checks
+1. Exercise WezTerm and Neovim interactively after setup changes. Static checks
    cannot prove GUI rendering, keybindings, or live editor behavior.
-4. Transfer the Git bundle and run the bootstrap on a real second Mac when one
+2. Transfer the Git bundle and run the bootstrap on a real second Mac when one
    is available. The isolated-home test cannot cover system installer prompts.
-5. On a Linux host, build and activate the Linux Home Manager profile after
+3. On a Linux host, build and activate the Linux Home Manager profile after
    setting the correct username and home directory in `flake.nix`.
