@@ -38,6 +38,10 @@ plugins, MCP servers, skills, or agents. The enabled external Claude plugin IDs
 and their marketplace sources are recorded under `agents/claude/` and checked
 by `scripts/restore-claude-plugins.py --check`.
 
+[Coding skill sources](docs/CODING_SKILLS.md) records the upstream repositories
+behind the current Claude skills, the skills Codex already shares, and the
+small set installed separately for Codex.
+
 ## Agent orchestration
 
 The optional [orchestration setup](docs/ENGINEERING_WORKFLOWS.md#herdr-and-first-mate)

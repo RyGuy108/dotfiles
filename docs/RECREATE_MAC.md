@@ -48,6 +48,10 @@ Sign in to Claude Code, Codex, and GitHub CLI separately. Authentication and
 account-specific MCP configuration are intentionally excluded from the repo.
 Restart Claude Code after plugin restoration.
 
+For the three selected Codex coding skills that come from Claude sources,
+follow [Coding skills shared with Codex](CODING_SKILLS.md). The main bootstrap
+does not install these third-party skill copies.
+
 After signing in to GitHub CLI, recreate the optional Herdr and First Mate
 workflow with `./scripts/install-orchestration.sh --apply`. It prepares a
 separate Research Atlas clone and No Mistakes gate without changing the main
