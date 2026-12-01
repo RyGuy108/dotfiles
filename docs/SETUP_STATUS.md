@@ -11,7 +11,8 @@
   Neo-tree width, four-space indentation, F6 runner, tmux shortcuts, Starship
   prompt, shell aliases, and existing agent plugins/skills intact.
 - Added a pinned Nix flake for Apple Silicon macOS and a portable Linux Home
-  Manager profile. Nix has not been installed, evaluated, or activated.
+  Manager profile. Nix 2.36 is installed, `flake.lock` is committed, the flake
+  check and macOS build passed, and generation 1 matches the build output.
 - Added a Homebrew inventory, shared engineering instructions, a Claude
   statusline, diagnosis and review subagents, a verification skill, and
   reversible setup scripts.
@@ -39,13 +40,10 @@ that existing tools cannot cover.
 
 ## Remaining checks and choices
 
-1. Install Nix through the official installer when you are ready for a system
-   change and complete administrator prompts locally.
-2. Generate `flake.lock`, run `nix flake check`, and build the macOS system.
-   Resolve any evaluation issues before switching generations.
-3. Apply nix-darwin only after reviewing the build. This may change package
-   precedence in new shells, so verify `command -v` for core tools afterward.
-4. Exercise WezTerm and Neovim interactively after setup changes. Static checks
+1. Confirm the current generation and package precedence in a new shell.
+   The current system already points to the built generation; do not switch
+   again merely to resolve a command-line quoting mistake.
+2. Exercise WezTerm and Neovim interactively after setup changes. Static checks
    cannot prove GUI rendering, keybindings, or live editor behavior.
-5. On a Linux host, build and activate the Linux Home Manager profile after
+3. On a Linux host, build and activate the Linux Home Manager profile after
    setting the correct username and home directory in `flake.nix`.

@@ -12,7 +12,8 @@ verification skill.
 - `~/.zshrc`, `~/.vimrc`, `~/.tmux.conf`, `~/.wezterm.lua`,
   `~/.config/starship.toml`, and `~/.config/nvim` point here.
 - Claude Code, Codex, GitHub CLI, WezTerm, Neovim, tmux, and Starship are installed.
-- Nix, nix-darwin, and Home Manager are **not installed or activated**.
+- Nix 2.36 is installed. The committed `flake.lock` built successfully; on
+  November 30, 2026, `/run/current-system` matched that build (generation 1).
 - The current Homebrew inventory is in [Brewfile](Brewfile). It is a snapshot;
   `bootstrap.sh` never runs `brew bundle`.
 
@@ -35,20 +36,18 @@ plugins, MCP servers, skills, or agents.
 
 ## Nix activation
 
-The flake pins the exact Git commits for nixpkgs, nix-darwin, and Home Manager.
-Nix has not evaluated it on this machine yet. `flake.lock` must be generated
-and committed after installing Nix, then `nix flake check` must pass before
-activation. Do not run an installer from an unreviewed URL. Follow the current
-official Nix installation instructions at <https://nixos.org/download/> and
-complete any macOS administrator prompts yourself.
+The flake pins exact Git commits for nixpkgs, nix-darwin, and Home Manager.
+The lock file is committed. On a new machine, follow the current official Nix
+installation instructions at <https://nixos.org/download/> and complete any
+macOS administrator prompts yourself. Nix command and flakes features are
+enabled per command here to avoid replacing existing Nix settings.
 
 ```bash
 cd ~/Documents/dotfiles
-nix flake lock
-nix flake check
-nix build .#darwinConfigurations.macbook.system
+nix --extra-experimental-features 'nix-command flakes' flake check
+nix --extra-experimental-features 'nix-command flakes' build .#darwinConfigurations.macbook.system
 # Review the build output and any proposed activation changes first.
-sudo ./result/sw/bin/darwin-rebuild switch --flake .#macbook
+sudo env NIX_CONFIG='experimental-features = nix-command flakes' ./result/sw/bin/darwin-rebuild switch --flake .#macbook
 ```
 
 The macOS module leaves the existing Nix daemon installation alone and does

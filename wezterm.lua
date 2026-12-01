@@ -9,7 +9,7 @@ config.window_close_confirmation = "NeverPrompt"
 config.scrollback_lines = 10000
 
 -- Theme and typography
-config.color_scheme = 'Rosé Pine Moon (Gogh)'
+config.color_scheme = "Rosé Pine Moon (Gogh)"
 config.font = wezterm.font("JetBrainsMono Nerd Font", { weight = "Bold" })
 config.font_size = 14
 config.line_height = 1.1

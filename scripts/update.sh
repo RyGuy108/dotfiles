@@ -10,5 +10,5 @@ if ! command -v nix >/dev/null 2>&1; then
 fi
 "$root/scripts/backup.sh"
 cd "$root"
-nix flake update
+nix --extra-experimental-features 'nix-command flakes' flake update
 "$root/scripts/verify.sh"

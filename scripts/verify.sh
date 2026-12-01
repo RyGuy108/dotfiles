@@ -27,7 +27,7 @@ if command -v stylua >/dev/null 2>&1; then
   check stylua --check "$root/nvim" "$root/wezterm.lua"
 fi
 if command -v nix >/dev/null 2>&1; then
-  check nix flake check --no-write-lock-file "$root"
+  check nix --extra-experimental-features 'nix-command flakes' flake check --no-write-lock-file "$root"
 else
   printf '\nNix evaluation skipped: nix is not installed.\n'
 fi
