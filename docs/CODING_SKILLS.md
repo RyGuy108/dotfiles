@@ -35,7 +35,7 @@ These repositories were identified from the installed plugin manifests or
 marketplace Git remotes. No additional Codex copy was installed from these
 sources because the relevant capability is already present, Claude-specific,
 specialized, or too broad to add globally. BugHunter is installed but currently
-disabled in Claude. Claude-mem has not completed its onboarding.
+disabled in Claude.
 
 | Claude source | GitHub repository |
 | --- | --- |
@@ -47,7 +47,6 @@ disabled in Claude. Claude-mem has not completed its onboarding.
 | Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | Humanizer | [blader/humanizer](https://github.com/blader/humanizer) |
-| Claude-mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
 | Official Claude plugins | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | Browser Use | [browser-use/browser-use](https://github.com/browser-use/browser-use) |
 | Caveman | [akramsystems/caveman](https://github.com/akramsystems/caveman) |
