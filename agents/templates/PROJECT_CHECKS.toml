@@ -1,0 +1,12 @@
+# Copy to PROJECT/.agentic/checks.toml and replace commands with real checks.
+version = 1
+
+[[checks]]
+name = "lint"
+argv = ["npm", "run", "lint"]
+timeout_seconds = 600
+
+[[checks]]
+name = "test"
+argv = ["npm", "test"]
+timeout_seconds = 1200

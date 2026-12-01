@@ -8,6 +8,28 @@ repository's checks. To remove a finished worktree, use
 `git -C /path/to/repository worktree remove /path/to/repository-topic`.
 Worktree creation does not copy uncommitted edits from the original checkout.
 
+## Project onboarding and change gate
+
+Use `agents/templates/PROJECT_AGENTS.md` and `PROJECT_MEMORY.md` to capture
+project-specific commands, architecture, and observed pitfalls. Confirm every
+statement against the repository before filling them in; preserve existing
+instructions. Put repeatable commands in `.agentic/checks.toml`, following
+`agents/templates/PROJECT_CHECKS.toml`. Each `argv` is a direct command with
+arguments, not a shell expression. The runner requires Python 3.12 or newer.
+
+```bash
+~/Documents/dotfiles/scripts/verify-project.py --project /path/to/project
+~/Documents/dotfiles/scripts/verify-project.py --project /path/to/project --only backend-pytest
+```
+
+The runner exits nonzero if any check fails or times out. It records the Git
+revision, branch, dirty state, command results, and private logs under
+`~/.local/state/agentic-verification/`. Check logs can contain test data or
+secrets, so keep that directory private and share a summary of results in a
+review. For a material change, use the `change-gate` skill to inspect the diff,
+get an independent review, run the project checks, and exercise the affected
+user flow. CI still runs independently on a pull request.
+
 ## Browser verification
 
 For user-facing web changes, start the application's local development server,

@@ -3,8 +3,7 @@
 This folder is the source for the current macOS shell, WezTerm, tmux, Starship,
 Vim, and Neovim configuration. The existing symlinks remain in place. Claude
 Code is the primary coding agent; Codex keeps its own model, plugin, and MCP
-preferences and can use the shared engineering instructions and one shared
-verification skill.
+preferences and can use the shared engineering instructions and skills.
 
 ## Current machine
 
@@ -32,7 +31,8 @@ cd ~/Documents/dotfiles
 
 The agent installer adds a marked shared instruction block to existing global
 Claude and Codex instructions, adds the Claude statusline to the existing JSON,
-and links `evidence-verification`, `debugger`, and `independent-reviewer` only
+and links `evidence-verification`, `project-memory`, `change-gate`, `lavish`,
+`debugger`, and `independent-reviewer` only
 where their names are unused. It does not replace existing settings, hooks,
 plugins, MCP servers, skills, or agents. The enabled external Claude plugin IDs
 and their marketplace sources are recorded under `agents/claude/` and checked
@@ -67,6 +67,13 @@ The Nix lock pins exact package inputs. Homebrew casks and Claude marketplace
 plugins are restored by name and may resolve to newer releases on another Mac.
 
 ## Maintenance and recovery
+
+For a project with `.agentic/checks.toml`, run
+`./scripts/verify-project.py --project /path/to/project`. It runs each declared
+check with a timeout and writes a private JSON summary and logs under
+`~/.local/state/agentic-verification/`. Use `--only CHECK` to rerun one check.
+The [engineering workflow guide](docs/ENGINEERING_WORKFLOWS.md) explains how
+to add project instructions and use the verification evidence in reviews.
 
 `./scripts/update.sh --apply` backs up and updates `flake.lock` after input
 revisions in `flake.nix` change. Run `./scripts/verify.sh` afterward. Update the

@@ -10,6 +10,7 @@ check zsh -n "$root/zshrc"
 check tmux -f "$root/tmux.conf" -L dotfiles-verify start-server \; show-options -g status-style \; kill-server
 check starship explain --path "$root"
 check python3 -m json.tool "$root/agents/claude/settings.json"
+check python3 -m unittest discover -s "$root/tests" -p 'test_*.py'
 for entry in '.zshrc:zshrc' '.vimrc:vimrc' '.tmux.conf:tmux.conf' '.wezterm.lua:wezterm.lua' '.config/starship.toml:starship.toml' '.config/nvim:nvim'; do
   target=${entry%%:*}
   source=${entry#*:}

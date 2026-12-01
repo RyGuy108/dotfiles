@@ -3,6 +3,7 @@
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "node"
+brew "python@3.12"
 cask "wezterm"
 cask "font-jetbrains-mono-nerd-font"
 cask "claude-code"

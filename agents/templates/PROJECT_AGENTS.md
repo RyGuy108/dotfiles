@@ -1,13 +1,15 @@
 # Project instructions
 
-## Context
+Read `PROJECT_MEMORY.md` for architecture, decisions, and known pitfalls.
 
-Describe the product, main entry points, and commands needed to work locally.
+## Work here
 
-## Checks
-
-List the build, test, lint, and user-facing verification commands that apply here.
+- Main entry points: [paths]
+- Local start command: [command]
+- Run `~/Documents/dotfiles/scripts/verify-project.py` for the checks in
+  `.agentic/checks.toml` before claiming a change is ready.
+- For user-facing changes, exercise the affected flow and report what was seen.
 
 ## Local conventions
 
-Document only conventions that differ from the global engineering instructions.
+List only project-specific rules that differ from the global instructions.

@@ -36,6 +36,7 @@ need command -v brew
 need command -v nix
 need brew list --formula zsh-autosuggestions
 need brew list --formula zsh-syntax-highlighting
+need brew list --formula python@3.12
 need brew list --cask font-jetbrains-mono-nerd-font
 need test -d /Applications/WezTerm.app
 need have_agent claude
@@ -50,7 +51,7 @@ if ! command -v brew >/dev/null 2>&1 || ! command -v nix >/dev/null 2>&1; then
 fi
 
 "$root/scripts/backup.sh"
-for formula in zsh-autosuggestions zsh-syntax-highlighting node; do
+for formula in zsh-autosuggestions zsh-syntax-highlighting node python@3.12; do
   if ! brew list --formula "$formula" >/dev/null 2>&1; then
     brew install "$formula"
   fi
