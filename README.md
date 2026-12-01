@@ -32,7 +32,7 @@ cd ~/Documents/dotfiles
 The agent installer adds a marked shared instruction block to existing global
 Claude and Codex instructions, adds the Claude statusline to the existing JSON,
 and links `evidence-verification`, `project-memory`, `change-gate`, `lavish`,
-`debugger`, and `independent-reviewer` only
+`herdr`, `debugger`, and `independent-reviewer` only
 where their names are unused. It does not replace existing settings, hooks,
 plugins, MCP servers, skills, or agents. The enabled external Claude plugin IDs
 and their marketplace sources are recorded under `agents/claude/` and checked

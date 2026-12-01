@@ -40,10 +40,12 @@ the existing installed skills remain available.
 The pinned Lavish AXI skill is linked to Claude and Codex, and its CLI help was
 tested. Browser testing can use existing browser control without enabling the
 currently disabled Claude browser-use plugin. A native Git worktree helper was
-tested in an isolated repository. No Mistakes, Treehouse, GNHF, Herdr, and
-First Mate were reviewed as possible additions but are not installed: they
-add a separate push/review pipeline, worktree manager, or orchestration layer
-before this setup has a concrete need for one.
+tested in an isolated repository. Herdr, Treehouse, No Mistakes, and First Mate
+are now installed as an optional orchestration path. Research Atlas is
+registered in First Mate with a separate clone and a No Mistakes gate. Its
+read-only bootstrap and dependency checks pass. A real dispatched First Mate
+task has not yet been run. GNHF remains uninstalled; the task brief and
+built-in goal tracking cover bounded work.
 
 ## Remaining checks and choices
 

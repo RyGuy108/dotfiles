@@ -7,17 +7,16 @@ API keys, and private agent settings outside Git.
 
 ## Transfer the repository
 
-This repository has no Git remote. Transfer the Git bundle created in the
-private backup directory, then on the new Mac run:
+The repository is available on GitHub. On the new Mac, run:
 
 ```bash
 mkdir -p ~/Documents
-git clone /path/to/dotfiles-transfer.bundle ~/Documents/dotfiles
+git clone https://github.com/RyGuy108/dotfiles.git ~/Documents/dotfiles
 cd ~/Documents/dotfiles
 ```
 
-A private Git remote can replace the bundle later. Keep the repository private
-if it contains personal configuration or plugin choices.
+Review the repository before adding private configuration; its current GitHub
+remote is public. Keep API keys and live agent settings outside Git.
 
 ## Install the two package managers
 
@@ -48,6 +47,11 @@ is an inventory, not an automatic upgrade plan.
 Sign in to Claude Code, Codex, and GitHub CLI separately. Authentication and
 account-specific MCP configuration are intentionally excluded from the repo.
 Restart Claude Code after plugin restoration.
+
+After signing in to GitHub CLI, recreate the optional Herdr and First Mate
+workflow with `./scripts/install-orchestration.sh --apply`. It prepares a
+separate Research Atlas clone and No Mistakes gate without changing the main
+project checkout. Run `./scripts/install-orchestration.sh --check` to verify it.
 
 ## Verify and recover
 
