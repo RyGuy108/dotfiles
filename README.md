@@ -38,6 +38,14 @@ plugins, MCP servers, skills, or agents. The enabled external Claude plugin IDs
 and their marketplace sources are recorded under `agents/claude/` and checked
 by `scripts/restore-claude-plugins.py --check`.
 
+## Agent orchestration
+
+The optional [orchestration setup](docs/ENGINEERING_WORKFLOWS.md#herdr-and-first-mate)
+adds Herdr for visible agent sessions and First Mate for supervised parallel
+tasks. Run `./scripts/install-orchestration.sh --check` to verify it, or
+`--apply` to recreate it on this Mac. Launch Herdr in WezTerm, then run
+`./scripts/start-firstmate.sh` in a Herdr pane.
+
 ## Nix activation
 
 The flake pins exact Git commits for nixpkgs, nix-darwin, and Home Manager.

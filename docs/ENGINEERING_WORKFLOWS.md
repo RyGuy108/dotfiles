@@ -53,15 +53,36 @@ The pinned `lavish` skill is linked into both agent skill directories. It
 starts only when an agent uses it for a specific visual artifact. Its local
 browser feedback loop does not require an always-on hook or MCP server.
 
-## Larger orchestration tools
+## Herdr and First Mate
 
-Treehouse, Herdr, First Mate, GNHF, and No Mistakes are intentionally not part
-of the bootstrap. Git worktrees, tmux, existing Claude subagents, and the
-verification scripts already cover the immediate workflow. Install a larger
-framework when a concrete project needs its additional behavior, then review
-its source, requested permissions, and interaction with existing hooks.
-The reviewed projects were [Treehouse](https://github.com/kunchenguid/treehouse),
-[Herdr](https://github.com/herdrdev/herdr),
-[First Mate](https://github.com/kunchenguid/firstmate),
-[GNHF](https://github.com/kunchenguid/gnhf), and
-[No Mistakes](https://github.com/kunchenguid/no-mistakes).
+`Brewfile.agentic` declares Herdr and Treehouse; the installer pins the AXI
+tools required by First Mate. `scripts/install-orchestration.sh --apply` backs up settings,
+installs the tools, merges their agent hooks, and prepares a private First Mate
+home at `~/.local/state/firstmate`. Its source lives at
+`~/.local/share/firstmate` at the commit named in the installer. Research Atlas
+is registered with First Mate's `no-mistakes-prod-only` policy: product work
+uses the deeper No Mistakes pipeline, while internal work may use direct PRs.
+Automatic PR merging is off. The existing project checkout is untouched;
+First Mate has its own clone and No Mistakes gate.
+
+In WezTerm, run `herdr` to attach to its persistent terminal. Start Claude Code
+or Codex in its panes; Herdr shows which agent is working, idle, or blocked.
+Run `~/Documents/dotfiles/scripts/start-firstmate.sh` in one Herdr pane to
+launch the supervisor. It can then dispatch Research Atlas tasks into Treehouse
+worktrees and supervise them in Herdr. `Ctrl+B`, then `Q` detaches without
+stopping the panes. Run `herdr` again to reattach. Your existing tmux setup
+remains available separately. The Herdr skill is linked into both agents and
+only controls panes when the agent itself is running inside Herdr.
+
+The local check runner remains useful for ordinary single-agent changes. Use
+First Mate when a task has independent parts or needs supervision over a long
+run. GNHF is not installed; the bounded task brief and the agents' built-in
+goal tracking cover measurable stop conditions without another daemon.
+
+| Task shape | Use |
+| --- | --- |
+| Small change in one repository | Claude Code or Codex, then the project check runner and `change-gate` for material work. |
+| Complex UI or architecture decision | Lavish for a reviewable plan before implementation. |
+| Product change needing deep independent verification | First Mate with Research Atlas's No Mistakes policy. |
+| Several independent tasks | First Mate, Herdr, and Treehouse worktrees. |
+| Long single task | Fill in `TASK_BRIEF.md` with measurable success and stop conditions. |

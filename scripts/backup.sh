@@ -22,8 +22,12 @@ chmod 700 "$destination"
 tar -cpf "$destination/dotfiles.tar" -C "$(dirname "$root")" "$(basename "$root")"
 
 paths=(.zshrc .zprofile .zshenv .vimrc .tmux.conf .wezterm.lua .gitconfig
-  .config/starship.toml .config/nvim .claude/CLAUDE.md .claude/settings.json
-  .claude/agents .claude/skills .codex/AGENTS.md .codex/config.toml .codex/skills)
+  .config/starship.toml .config/nvim .config/herdr/config.toml
+  .claude/CLAUDE.md .claude/settings.json .claude/hooks .claude/agents .claude/skills
+  .codex/AGENTS.md .codex/config.toml .codex/hooks.json
+  .codex/herdr-agent-state.sh .codex/skills
+  .local/state/firstmate/config .local/state/firstmate/data
+  .no-mistakes/config.yaml)
 existing=()
 for path in "${paths[@]}"; do
   if [[ -e "$HOME/$path" || -L "$HOME/$path" ]]; then existing+=("$path"); fi

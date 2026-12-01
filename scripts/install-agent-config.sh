@@ -43,7 +43,7 @@ if settings.get("statusLine") != desired["statusLine"]:
     print(f"Added statusLine to {target}")
 
 # Shared skills are linked only where a name is free. Existing skills and plugins win.
-for name in ("evidence-verification", "lavish", "project-memory", "change-gate"):
+for name in ("evidence-verification", "lavish", "project-memory", "change-gate", "herdr"):
     source = root / "agents/skills" / name
     for folder in (home / ".claude/skills", home / ".agents/skills"):
         folder.mkdir(parents=True, exist_ok=True)

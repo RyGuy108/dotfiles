@@ -1,0 +1,3 @@
+# Optional agent runtime and worktree manager.
+brew "herdr"
+brew "treehouse"
