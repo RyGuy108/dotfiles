@@ -13,7 +13,8 @@
 - Added a pinned Nix flake for Apple Silicon macOS and a portable Linux Home
   Manager profile. Nix has not been installed, evaluated, or activated.
 - Added a Homebrew inventory, shared engineering instructions, a Claude
-  statusline, a verification skill, and reversible setup scripts.
+  statusline, diagnosis and review subagents, a verification skill, and
+  reversible setup scripts.
 - Merged the shared instructions and statusline into the existing live agent
   files after a second backup. Verified that all prior Claude settings keys
   and values remained unchanged.

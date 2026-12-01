@@ -29,8 +29,9 @@ cd ~/Documents/dotfiles
 
 The agent installer adds a marked shared instruction block to existing global
 Claude and Codex instructions, adds the Claude statusline to the existing JSON,
-and links `evidence-verification` only where the skill name is unused. It does
-not replace existing settings, hooks, plugins, MCP servers, or skills.
+and links `evidence-verification`, `debugger`, and `independent-reviewer` only
+where their names are unused. It does not replace existing settings, hooks,
+plugins, MCP servers, skills, or agents.
 
 ## Nix activation
 

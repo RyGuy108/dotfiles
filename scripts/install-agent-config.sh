@@ -48,4 +48,13 @@ for name in ("evidence-verification",):
         if not dest.exists() and not dest.is_symlink():
             dest.symlink_to(source, target_is_directory=True)
             print(f"Linked {dest}")
+
+for name in ("debugger", "independent-reviewer"):
+    source = root / "agents/claude/agents" / f"{name}.md"
+    folder = home / ".claude/agents"
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / source.name
+    if not dest.exists() and not dest.is_symlink():
+        dest.symlink_to(source)
+        print(f"Linked {dest}")
 PY
