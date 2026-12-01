@@ -30,6 +30,13 @@ review. For a material change, use the `change-gate` skill to inspect the diff,
 get an independent review, run the project checks, and exercise the affected
 user flow. CI still runs independently on a pull request.
 
+## Bounded autonomous work
+
+For a long task, fill in `agents/templates/TASK_BRIEF.md` before starting. Set
+an objective, observable success criteria, stop conditions, and a branch or
+worktree. Use the coding agent's built-in goal or task tracking to work from
+that brief. This provides a stopping rule without an always-on orchestrator.
+
 ## Browser verification
 
 For user-facing web changes, start the application's local development server,
