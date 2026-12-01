@@ -1,0 +1,72 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$c\
+$cpp\
+$java\
+$python\
+$nodejs\
+$rust\
+$golang\
+$lua\
+$aws\
+$docker_context\
+$jobs\
+$cmd_duration\
+$line_break\
+$character"""
+
+[directory]
+style = "bold blue"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+symbol = " "
+style = "bold green"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold green"
+
+[fill]
+symbol = " "
+
+[c]
+style = "bold blue"
+
+[cpp]
+disabled = false
+style = "bold blue"
+
+[python]
+symbol = " "
+style = "bold cyan"
+
+[java]
+style = "bold red"
+
+[nodejs]
+style = "bold green"
+
+[aws]
+symbol = " "
+style = "bold yellow"
+
+[docker_context]
+style = "bold blue"
+
+[cmd_duration]
+min_time = 1000
+format = "took [$duration](bold yellow) "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold purple)"

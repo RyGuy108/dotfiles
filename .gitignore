@@ -1,0 +1,14 @@
+.DS_Store
+.direnv/
+result
+result-*
+*.swp
+*.swo
+*.bak
+*.backup
+.env
+.env.*
+!.env.example
+secrets/
+backups/
+NOTES.md
