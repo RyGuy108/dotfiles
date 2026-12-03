@@ -10,3 +10,5 @@ vim.opt.softtabstop = 4
 vim.opt.expandtab = true
 vim.opt.smartindent = true
 vim.g.autoformat = false
+-- Display a vertical ruler at column 100
+vim.opt.colorcolumn = "100"
