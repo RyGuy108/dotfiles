@@ -30,6 +30,18 @@ review. For a material change, use the `change-gate` skill to inspect the diff,
 get an independent review, run the project checks, and exercise the affected
 user flow. CI still runs independently on a pull request.
 
+The shared Claude and Codex instructions choose this route in every project:
+run declared `.agentic/checks.toml` checks when present, then apply the
+`change-gate` review and evidence criteria for material work. When the requested
+delivery is a PR, the agent checks whether No Mistakes can run in that repository
+and initializes its local gate on demand if needed. The user does not run setup
+commands for each project. No Mistakes then owns review, push, PR creation, and
+CI monitoring; its evidence counts for the change gate without a second review
+cycle. First Mate owns that gate when it dispatched the task. A repository
+without a supported origin or viable CI policy uses the ordinary change-gate
+and PR path, with the limitation reported. Local-only work does not create a
+gate or a PR, and missing CI checks are never treated as green.
+
 ## Bounded autonomous work
 
 For a long task, fill in `agents/templates/TASK_BRIEF.md` before starting. Set
