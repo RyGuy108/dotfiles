@@ -48,3 +48,7 @@ Clone to `~/Documents/dotfiles`, the path used by the Mac profile. If your macOS
 The first command checks prerequisites. The second previews which links are missing. For a new machine, follow the [Mac recreation guide](docs/RECREATE_MAC.md) for installing dependencies, building the pinned configuration, and activating it with backups. The [engineering workflow guide](docs/ENGINEERING_WORKFLOWS.md) covers the optional agent setup and project verification scripts.
 
 There is also a [Linux Home Manager profile](hosts/linux) for portable user packages. It is untested on a Linux host.
+
+## Keyboard shortcuts
+
+The [keybindings reference](docs/KEYBINDINGS.md) lists the shortcuts for WezTerm, tmux, Neovim, Vim and zsh, and explains which program catches a key when they're nested.
